@@ -1,0 +1,139 @@
+/* ==========================================
+   デザインシステム指示書 (design.md) に基づくCSS
+   ========================================== */
+
+/* --- 基本設定 --- */
+:root {
+  --main-color: #004080;      /* 深みのあるネイビーブルー */
+  --text-color: #1A1D20;      /* ダークスレート */
+  --sub-text-color: #6C757D;  /* クールグレー */
+  --bg-color: #F8FAFC;        /* 青みがかったライトグレー */
+  --panel-bg: #FFFFFF;        /* 純白 */
+  --accent-color: #007AFF;    /* エレクトリックブルー */
+  --border-color: #E2E8F0;    /* 枠線用グレー */
+  --font-family: 'Inter', "Helvetica Neue", "Noto Sans JP", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: 16px;            /* 本文: 16px */
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* --- コンテナとレイアウト --- */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+/* --- ヘッダー・ナビゲーション (原則1: 整列) --- */
+header {
+  background-color: var(--panel-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px 0;
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* 垂直中央揃え */
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--main-color);
+  text-decoration: none;
+}
+
+nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 24px;
+}
+
+nav a:hover {
+  color: var(--accent-color);
+}
+
+/* --- 見出し (文字ルールの反映) --- */
+h1 {
+  font-size: 40px;            /* 大見出し: 40px */
+  font-weight: 700;
+  color: var(--main-color);
+  margin-bottom: 16px;        /* 原則2: 近接 (16px以内) */
+}
+
+h2 {
+  font-size: 24px;            /* 見出し: 24px */
+  font-weight: 700;
+  color: var(--main-color);
+  margin-bottom: 16px;
+}
+
+.caption {
+  font-size: 14px;            /* キャプション: 14px */
+  color: var(--sub-text-color);
+}
+
+/* --- コンポーネント (部品ルール) --- */
+/* ボタン */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: var(--main-color);
+  color: #FFFFFF;
+  text-decoration: none;
+  border-radius: 8px;         /* 角丸 8px */
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: var(--accent-color); /* ホバー時 #007AFF */
+}
+
+/* カード */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.card {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;        /* 角丸 12px */
+  padding: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); /* 軽いシャドウ */
+}
+
+/* パネル */
+.panel {
+  background-color: var(--panel-bg);
+  border-radius: 16px;        /* 角丸 16px */
+  padding: 32px;
+  margin-bottom: 48px;        /* 原則2: グループ離し 48px */
+  border: 1px solid var(--border-color);
+}
+
+/* フッター */
+footer {
+  text-align: center;
+  padding: 32px 0;
+  color: var(--sub-text-color);
+  font-size: 14px;
+}
